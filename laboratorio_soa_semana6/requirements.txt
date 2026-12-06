@@ -1,0 +1,4 @@
+spyne
+lxml
+zeep
+reportlab
