@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package banco;
+
+service BancoCentralService {
+  rpc VerificarConectividad (ConectividadRequest) returns (ConectividadResponse);
+  rpc ConsultarTipoCambio (TipoCambioRequest) returns (TipoCambioResponse);
+  rpc GenerarTicketTurno (TicketRequest) returns (TicketResponse);
+  rpc ValidarFechaVencimiento (FechaRequest) returns (FechaResponse);
+  rpc ResumirTransacciones (TransaccionesRequest) returns (TransaccionesResponse);
+  rpc ProcesarDepositoComplejo (DepositoRequest) returns (DepositoResponse);
+  rpc EnviarFotoCliente (FotoRequest) returns (FotoResponse);
+  rpc EmitirEstadoCuenta (EstadoCuentaRequest) returns (EstadoCuentaResponse);
+}
+
+message ConectividadRequest { string codigo_sucursal = 1; }
+message ConectividadResponse { string mensaje_bienvenida = 1; }
+
+message TipoCambioRequest { string codigo_moneda = 1; }
+message TipoCambioResponse { double valor_cambio = 1; }
+
+message TicketRequest { int32 id_ventanilla = 1; }
+message TicketResponse { int32 numero_turno = 1; }
+
+message FechaRequest { string fecha_iso = 1; }
+message FechaResponse { bool es_vigente = 1; }
+
+message TransaccionesRequest { repeated string codigos_tx = 1; }
+message TransaccionesResponse { repeated string estados_tx = 1; }
+
+message DepositoRequest {
+  string cuenta_origen = 1;
+  double monto = 2;
+  bool es_preferencial = 3;
+}
+
+message DepositoResponse {
+  string id_transaccion = 1;
+  double nuevo_saldo = 2;
+  string estado = 3;
+  string mensaje = 4;
+}
+
+message FotoRequest {
+  string dni = 1;
+  string nombre_archivo = 2;
+  bytes imagen_binaria = 3;
+}
+
+message FotoResponse {
+  string confirmacion = 1;
+  int64 tamano_bytes = 2;
+  string ruta_guardado = 3;
+}
+
+message EstadoCuentaRequest {
+  string numero_cuenta = 1;
+  string periodo = 2;
+}
+
+message EstadoCuentaResponse {
+  string nombre_pdf = 1;
+  bytes archivo_pdf = 2;
+}
